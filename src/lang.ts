@@ -136,13 +136,27 @@ function evaluateExpr(expr: string) {
 }
 
 export function evaluate(arg: string) {
+  /*
+   * get inner most s-expressions. no regard for quoted s-expressions
+   */
   // const sExprRegex = /\([^()]*\)/gm
+  
   // const sExprRegex = /(?<!')\([^()]*\)/gm
   // const sExprRegex = /'\([^()]*\)|\([^()]*\)/gm
-  // this does not work for s expressions nested inside quoted expressios. i need a different straegy
+  
+  /*
+   * inner most s-expression excluding quoted expressions.
+   * does not work for s expressions nested inside quoted expressions
+   */
   const sExprRegex = /(?<!')\(([^()']|'\([^()]*\))*\)(?!')/g;
+
+  /*
+   * get outermost quoted s-expression
+   */
+  const qExprRegex = /\'\(.*\)/gm 
+  const qExpr = arg.match(qExprRegex)
+
   const sExpr = arg.match(sExprRegex)
-  // console.log(sExpr)
   logger.debug("SEXPR: " + JSON.stringify(sExpr))
   if (sExpr) {
     const expr = sExpr[0].trim()
