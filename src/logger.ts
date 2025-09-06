@@ -28,4 +28,4 @@ export class Logger {
   }
 }
 
-export const logger = new Logger(DebugLevels.DEBUG);
+export const logger = new Logger(DebugLevels.NONE);

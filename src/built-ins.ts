@@ -1,5 +1,6 @@
 import { throwArityException, throwRedefineConstException } from "./exceptions"
 import { evaluate } from "./lang"
+import { logger } from "./logger"
 
 type Var = {
   value: string
@@ -13,22 +14,19 @@ type Namespace = {
 const functions = {
   "defvar": defvar,
   "print-vars": printVars,
-  "defconst": defconst
 }
 
 export const vars = {
 
 }
 
-// TODO i need some concept of namespaces.
+// TODO I need some concept of namespaces.
 export const global = {
   ...functions,
   ...vars,
 }
 
 export function defvar(args: string[]) {
-  console.log( "yo mama" )
-  console.log(args )
   const arity = 2
   if (args.length > arity) {
     throwArityException("defvar", arity, args.length)
@@ -37,7 +35,7 @@ export function defvar(args: string[]) {
   const name = args[0]
   const value = args[1]
   global[name] = evaluate(value)
-  // logger.debug("VARS: " + JSON.stringify(global))
+  logger.debug("VARS: " + JSON.stringify(global))
   return name
 }
 

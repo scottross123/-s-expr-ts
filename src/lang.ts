@@ -9,11 +9,7 @@ enum Operators {
   DIVIDE = "/",
 }
 
-// TODO rename
 enum Constants {
-  Q_EXPR_BEGIN = "'(",
-  Q_EXPR_END = "')",
-
   STR_BEGIN = `"`,
   STR_END = `"`,
 
@@ -29,7 +25,6 @@ function evalInt(val: string) {
   return parseInt(val)
 }
 
-// TODO move?
 export function tokenize(input: string) {
   const tokens: string[] = [];
   let current = "";
@@ -104,10 +99,8 @@ export function tokenize(input: string) {
 }
 
 function evaluateExpr(expr: string) {
-  // tokenize works. what doesn't work is nested expressions
   const exprParts = tokenize(expr.slice(1, expr.length - 1))
 
-  console.log(exprParts)
   logger.debug("PARTS: " + exprParts)
   const operator = exprParts[0]
   const operands = exprParts.slice(1)
@@ -139,22 +132,13 @@ export function evaluate(arg: string) {
   /*
    * get inner most s-expressions. no regard for quoted s-expressions
    */
-  // const sExprRegex = /\([^()]*\)/gm
-  
-  // const sExprRegex = /(?<!')\([^()]*\)/gm
-  // const sExprRegex = /'\([^()]*\)|\([^()]*\)/gm
+  const sExprRegex = /\([^()]*\)/gm
   
   /*
    * inner most s-expression excluding quoted expressions.
    * does not work for s expressions nested inside quoted expressions
    */
-  const sExprRegex = /(?<!')\(([^()']|'\([^()]*\))*\)(?!')/g;
-
-  /*
-   * get outermost quoted s-expression
-   */
-  const qExprRegex = /\'\(.*\)/gm 
-  const qExpr = arg.match(qExprRegex)
+  // const sExprRegex = /(?<!')\(([^()']|'\([^()]*\))*\)(?!')/g;
 
   const sExpr = arg.match(sExprRegex)
   logger.debug("SEXPR: " + JSON.stringify(sExpr))

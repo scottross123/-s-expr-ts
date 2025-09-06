@@ -33,4 +33,3 @@ rl.on('line', (line) => {
   console.log('EXITING');
   process.exit(0);
 });
-

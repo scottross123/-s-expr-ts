@@ -14,7 +14,8 @@ export function isString(maybeStr: string) {
 
 export function isInteger(maybeInt: string) {
   try {
-    return !!parseInt(maybeInt)
+    const int = parseInt(maybeInt)
+    return !!int || int === 0;
   } catch (error) {
     return false
   }
@@ -28,17 +29,12 @@ export function isT(maybeT: string) {
   return maybeT.toLowerCase() === "t"
 }
 
-export function isQuotedExpresion(maybeQuotedExpression: string) {
-  return maybeQuotedExpression.startsWith("'")
-}
-
 export function isVar(maybeVar: string) {
   return (
     !isString(maybeVar) &&
     !isInteger(maybeVar) &&
     !isNil(maybeVar) &&
-    !isT(maybeVar) && 
-    !isQuotedExpresion(maybeVar)
+    !isT(maybeVar)
   )
 }
 
