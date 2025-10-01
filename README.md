@@ -3,6 +3,7 @@
 A simple s-expression REPL written in TypeScript.
 
 ## Supported Operations
+
 - addition, subtraction, multplication, and division with integers
 - define variables with `defvar`.
 - strings are supported but currently no operations work on them.
@@ -14,3 +15,4 @@ A simple s-expression REPL written in TypeScript.
  Run `npm build` to compile the Typescript.
  
  Run `npm start` to start the REPL (must build first)
+

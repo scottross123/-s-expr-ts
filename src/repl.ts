@@ -13,11 +13,7 @@ rl.prompt();
 rl.on('line', (line) => {
   switch (line.trim()) {
     case 'exit':
-      console.log('Exiting the shell...');
       rl.close();
-      break;
-    case 'hello':
-      console.log('Hello, world!');
       break;
     default:
       try {
@@ -30,6 +26,6 @@ rl.on('line', (line) => {
   }
   rl.prompt();
 }).on('close', () => {
-  console.log('EXITING');
+  console.log('\nGOODBYE');
   process.exit(0);
 });
